@@ -1,8 +1,8 @@
-const core = require("@actions/core");
-const github = require("@actions/github");
-const axios = require("axios").default;
-const cheerio = require("cheerio");
-const path = require("path");
+import * as core from "@actions/core";
+import * as github from "@actions/github";
+import axios from "axios";
+import * as cheerio from "cheerio";
+import path from "node:path";
 
 const main = async () => {
   /*
@@ -45,14 +45,14 @@ const main = async () => {
       repo,
       "blob",
       branch,
-      p
+      p,
     );
     const { data: html } = await axios.get(docUrl.href);
     const $ = cheerio.load(html);
 
     // get camo urls
     const urls = $("img[src^='https://camo.githubusercontent.com/']").map(
-      (_, img) => $(img).attr("src")
+      (_, img) => $(img).attr("src"),
     );
 
     // clear caches
